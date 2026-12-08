@@ -7,9 +7,10 @@ Lee en voz alta la respuesta del asistente en OpenCode. Un solo repositorio, dos
 | Para | OpenCode en la terminal | [OpenCode Rune](https://github.com/anomalyco/opencode-rune), la app de escritorio |
 | Carpeta | [`plugins/tui`](plugins/tui) | [`plugins/rune`](plugins/rune) |
 | Instalación | paquete de npm o copia a `.opencode/plugins/` | copia a la carpeta de plugins de Rune |
-| Sistemas | Windows | Windows, macOS, Linux |
+| Sistemas | Windows | Windows, Linux |
 | Voz | Google (online) o SAPI (offline) | el sintetizador del sistema |
-| Controles | barra de estado y comandos `/tts-*` | botones bajo cada respuesta; la voz se elige en un desplegable o, con muchas voces, en una ventana con búsqueda |
+| Controles | barra de estado y comandos `/tts-*` | botones bajo cada respuesta |
+| Elección de la voz | en la configuración | desplegable con pocas voces; con más de 15, un botón que abre una ventana con búsqueda |
 | Pausa | sí | no (solo detener) |
 
 Ninguno de los dos funciona en el otro programa: la TUI y Rune usan sistemas de plugins incompatibles.
@@ -28,7 +29,6 @@ Copia `plugins/rune` a la carpeta de plugins de Rune con el nombre `tts`, reinic
 | Sistema | Carpeta |
 | --- | --- |
 | Windows | `%APPDATA%\rune-opencode\plugins\tts` |
-| macOS | `~/Library/Application Support/rune-opencode/plugins/tts` |
 | Linux | `~/.local/share/rune-opencode/plugins/tts` |
 
 Linux necesita `espeak-ng` (con `speech-dispatcher` además, Rune corta la lista de voces en 512 y muchos idiomas no aparecen). Los comandos exactos y la resolución de problemas están en el [README de Rune](plugins/rune#instalación).
@@ -58,9 +58,6 @@ Si te piden instalar o configurar «el TTS de OpenCode», sigue estos pasos.
 
    # Linux
    mkdir -p ~/.local/share/rune-opencode/plugins/tts && cp -R plugins/rune/. ~/.local/share/rune-opencode/plugins/tts/
-
-   # macOS
-   mkdir -p "$HOME/Library/Application Support/rune-opencode/plugins/tts" && cp -R plugins/rune/. "$HOME/Library/Application Support/rune-opencode/plugins/tts/"
    ```
 
    En Linux comprueba que hay sintetizador (`command -v espeak-ng`); si no, instala `espeak-ng`. No instales `speech-dispatcher`: `spd-say -L` devuelve 14 806 voces y Rune corta en 512, así que los idiomas que van detrás de esa primera tanda no aparecen.
@@ -68,7 +65,7 @@ Si te piden instalar o configurar «el TTS de OpenCode», sigue estos pasos.
    **TUI.** Prefiere el paquete: `opencode plugin add opencode-tts-plugin`. Solo en Windows.
 
 4. **Verifica.** Rune: `opencode-desktop --plugin-index` (con Rune cerrado) debe listar el plugin `tts`; al abrirlo pide confianza una vez. TUI: `opencode plugin list`.
-5. **Dile al usuario** que reinicie el programa. En Rune, bajo cada respuesta del asistente deben aparecer Leer, el control de voz y los botones de velocidad. El control de voz es un desplegable con pocas voces y un botón con el nombre de la voz cuando hay más de 15; abre una ventana con búsqueda.
+5. **Dile al usuario** que reinicie el programa. En Rune, bajo cada respuesta del asistente deben aparecer Leer, el control de voz y los botones de velocidad. El control de voz es un desplegable con pocas voces; cuando hay más de 15, es un botón con el nombre de la voz que abre una ventana con búsqueda.
 
 Rune no tiene gestor de plugins ni lee paquetes de npm: no intentes `npm install` ni `opencode plugin add` para el plugin de Rune.
 

@@ -13,7 +13,7 @@ La voz, el idioma de las voces y la velocidad también se cambian en Settings; a
 - Lee la respuesta completa de una tirada, sin cortes entre párrafos.
 - No lee bloques de código ni los pasos intermedios del agente.
 - Sin auto-play y sin comandos de texto: todo se hace con los botones.
-- Windows, macOS y Linux. Usa el sintetizador del propio sistema (SAPI, `say` o `speech-dispatcher`/`espeak-ng`); no necesita red ni binarios externos.
+- Windows y Linux. Usa el sintetizador del propio sistema (SAPI o `speech-dispatcher`/`espeak-ng`); no necesita red ni binarios externos.
 
 ## Instalación
 
@@ -22,7 +22,6 @@ Rune no tiene gestor de plugins ni lee paquetes de npm: la instalación es copia
 | Sistema | Carpeta de destino |
 | --- | --- |
 | Windows | `%APPDATA%\rune-opencode\plugins\tts` |
-| macOS | `~/Library/Application Support/rune-opencode/plugins/tts` |
 | Linux | `~/.local/share/rune-opencode/plugins/tts` |
 
 Dentro de esa carpeta `tts` deben estar `plugin.toml`, los archivos `.js`, `locales/` e `icons/` directamente, sin una subcarpeta intermedia. Después reinicia Rune y acepta **Enable plugin "TTS"?**; vuelve a preguntar cada vez que cambie un archivo del plugin.
@@ -34,10 +33,10 @@ New-Item -ItemType Directory -Force "$env:APPDATA\rune-opencode\plugins\tts" | O
 Copy-Item plugins\rune\* "$env:APPDATA\rune-opencode\plugins\tts" -Recurse -Exclude '*.test.js'
 ```
 
-Linux y macOS:
+Linux:
 
 ```sh
-dest=~/.local/share/rune-opencode/plugins/tts   # macOS: "$HOME/Library/Application Support/rune-opencode/plugins/tts"
+dest=~/.local/share/rune-opencode/plugins/tts
 mkdir -p "$dest" && cp -R plugins/rune/. "$dest"
 ```
 

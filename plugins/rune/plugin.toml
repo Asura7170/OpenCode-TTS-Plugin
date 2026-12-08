@@ -6,7 +6,7 @@ contract = "1.15"
 description = "Reads aloud an assistant reply with the system voice: a Read button under each reply, a voice dropdown and speed steps"
 license = "MIT"
 
-os = ["windows", "macos", "linux"]
+os = ["windows", "linux"]
 
 [[stores]]
 name = "config"
