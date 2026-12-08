@@ -13,10 +13,16 @@ const READ_BUTTON = Object.freeze({ size: "small", w: 20, h: 20, ml: -2 });
 const MUTED = Object.freeze({ size: 12, color: "text-weak" });
 const BODY = Object.freeze({ size: 13, color: "text-base" });
 const VOICE_SELECT = Object.freeze({ w: 170 });
+// The picker sizes to the voice's name, between the dropdown's width and a cap that keeps the row
+// intact. `text` cannot truncate, so a name past the cap is cut by the cap; the tooltip has it whole.
+const VOICE_PICKER = Object.freeze({ minW: 170, maxW: 260 });
+// Above this many voices the dropdown gives way to a button that opens a searchable dialog.
+const VOICE_SEARCH_MIN = 15;
 const STEP_BUTTON = Object.freeze({ size: "small", w: 20, h: 20 });
 
 module.exports = plugin.defineWindow((ctx) => {
     const Audio = ctx.GetService("Audio");
+    const Dialog = ctx.GetService("Dialog");
     const I18n = ctx.GetService("I18n");
     const Server = ctx.GetService("Server");
     const Toast = ctx.GetService("Toast");
@@ -138,6 +144,30 @@ module.exports = plugin.defineWindow((ctx) => {
         return options;
     }
 
+    // The dropdown has no search of its own, so with many voices a button opens the host's selection
+    // dialog, whose filter box is the search. Cancel keeps the current voice.
+    function voicePicker(view, mid) {
+        const current = settings().voice;
+        const picked = voiceList !== null && voices.Version() > 0 ? voiceList.find((voice) => voice.id === current) : undefined;
+        const text = picked === undefined ? I18n.T("setting.voiceSystem") : `${picked.name} (${picked.locale})`;
+        return ui.button(VOICE_PICKER, {
+            key: `tts-voice-${mid}`,
+            size: "small",
+            text: text,
+            help: text,
+            onPress: view.Handler(() => {
+                Dialog.SelectAsync({
+                    title: I18n.T("setting.voice"),
+                    options: voiceOptions().map((option) => ({ value: option.value, label: option.label, group: option.value === "" ? undefined : machine.baseLanguage(option.label.slice(option.label.lastIndexOf("(") + 2, -1)) })),
+                    value: current,
+                    placeholder: I18n.T("voice.search"),
+                }).then((value) => {
+                    if (value !== null && value !== undefined) setVoice(value);
+                });
+            }),
+        });
+    }
+
     function setVoice(value) {
         config.Set({ ...settings(), voice: typeof value === "string" ? value : "" });
     }
@@ -219,7 +249,7 @@ module.exports = plugin.defineWindow((ctx) => {
                       });
                 return ui.row({ key: "tts-actions", gap: 8, align: "center" }, [
                     button,
-                    ui.select(VOICE_SELECT, {
+                    visibleVoices().length > VOICE_SEARCH_MIN ? voicePicker(view, mid) : ui.select(VOICE_SELECT, {
                         key: `tts-voice-${mid}`,
                         label: I18n.T("setting.voice"),
                         options: voiceOptions(),

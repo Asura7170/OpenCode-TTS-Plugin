@@ -16,5 +16,6 @@
   "voicesFailed": "The voices could not be listed.",
   "action.slower": "Slower",
   "action.faster": "Faster",
+  "voice.search": "Search voices…",
   "action.read": "Read aloud"
 }

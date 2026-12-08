@@ -102,6 +102,7 @@ test("the row under a reply only passes props the host contract defines", () => 
     const signal = () => ({ Version: () => 0, Fire() {}, Connect: () => () => {} });
     const services = {
         Audio: { SpeakAsync: async () => true, StopSpeaking() {}, VoicesAsync: async () => [] },
+        Dialog: { SelectAsync: async () => null },
         I18n: { T: (key) => key, Locale: () => ({ id: "en" }) },
         Sessions: { Routed: () => null },
         Server: { EncodeUri: encodeURIComponent, RequestAsync: async () => ({ ok: true, json: { data: [] } }), Resource: () => ({ json: { data: [] } }) },
