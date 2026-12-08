@@ -5,10 +5,10 @@ Lee en voz alta una respuesta del asistente con la voz del sistema, en la GUI de
 Bajo cada respuesta, junto al botón Copiar:
 
 - **Leer**: reproduce esa respuesta. Mientras suena, el mismo botón es **Detener**.
-- **Voz**: desplegable con las voces instaladas en el sistema.
+- **Voz**: un desplegable con las voces instaladas en el sistema. Cuando el filtro de idioma deja más de 15, pasa a ser un botón con el nombre de la voz actual: al pulsarlo se abre una ventana con búsqueda y las voces agrupadas por idioma.
 - **Velocidad**: botones − / + en pasos de 0,25× (de 0,75× a 4×).
 
-La voz, el idioma de las voces y la velocidad también se cambian en Settings. **Idioma de las voces** deja en el desplegable solo las voces de ese idioma (por defecto el de la aplicación; «Todos los idiomas» las muestra todas). No hay pausa: Detener corta la lectura y Leer vuelve a empezar.
+La voz, el idioma de las voces y la velocidad también se cambian en Settings; allí la voz es siempre un desplegable. **Idioma de las voces** deja solo las voces de ese idioma (por defecto el de la aplicación; «Todos los idiomas» las muestra todas). No hay pausa: Detener corta la lectura y Leer vuelve a empezar.
 
 - Lee la respuesta completa de una tirada, sin cortes entre párrafos.
 - No lee bloques de código ni los pasos intermedios del agente.
@@ -47,7 +47,7 @@ Linux necesita un sintetizador instalado; sin él la lectura falla sin aviso:
 sudo apt install espeak-ng
 ```
 
-`espeak-ng` basta. Si además instalas `speech-dispatcher`, Rune lista las voces con `spd-say -L`: son 14 806 entradas (cada idioma de espeak-ng por cada variante) y Rune corta la lista en 512, así que los idiomas que caen detrás de esa primera tanda alfabética no aparecen en el desplegable. Con `espeak-ng` solo, la lista es la del motor (unas 141 voces) y el idioma se puede filtrar.
+`espeak-ng` basta. Si además instalas `speech-dispatcher`, Rune lista las voces con `spd-say -L`: son 14 806 entradas (cada idioma de espeak-ng por cada variante) y Rune corta la lista en 512, así que los idiomas que caen detrás de esa primera tanda alfabética no aparecen entre las voces. Con `espeak-ng` solo, la lista es la del motor (unas 141 voces) y el idioma se puede filtrar.
 
 Para comprobar que Rune lo cargó (con Rune cerrado): `opencode-desktop --plugin-index`.
 
@@ -65,7 +65,7 @@ bun test plugins/rune/init.test.js
 | --- | --- |
 | `plugin.toml` | Manifiesto: id, versión, plataformas y la versión de la API de Rune que necesita. |
 | `init.js` | Entrada: los botones bajo la respuesta, los ajustes y la reproducción. |
-| `machine.js` | Estado de la reproducción. |
+| `machine.js` | Estado de la reproducción y las reglas de las voces: idioma de cada una, ids que Rune acepta y voz guardada. |
 | `report.js` | Elige la respuesta y la deja en texto legible en voz alta. |
 | `fragments.js` | El corte por tamaño (32 KiB por llamada). |
 | `locales/`, `icons/` | Textos en español e inglés, y los iconos. |
