@@ -229,6 +229,8 @@ module.exports = plugin.defineWindow((ctx) => {
             const sid = props.sessionId;
             const mid = props.messageId;
             if (sid === undefined || mid === undefined) return null;
+            // Nothing to read until the turn is over: the row would only move while it streams.
+            if (props.completed !== true) return null;
             return view.Memo(`tts-read-${sid}:${mid}`, `${changed.Version()}:${voices.Version()}:${I18n.Locale().id}`, () => {
                 const reading = machine.isSpeakingMessage(state, sid, mid);
                 // While this reply reads, its button is Stop: there is no pause to come back from.

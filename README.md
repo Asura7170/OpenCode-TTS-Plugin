@@ -9,7 +9,7 @@ Lee en voz alta la respuesta del asistente en OpenCode. Un solo repositorio, dos
 | Instalación | paquete de npm o copia a `.opencode/plugins/` | copia a la carpeta de plugins de Rune |
 | Sistemas | Windows | Windows, Linux |
 | Voz | Google (online) o SAPI (offline) | el sintetizador del sistema |
-| Controles | barra de estado y comandos `/tts-*` | botones bajo cada respuesta |
+| Controles | barra de estado y comandos `/tts-*` | botones bajo cada respuesta, al terminar la respuesta |
 | Elección de la voz | en la configuración | desplegable con pocas voces; con más de 15, un botón que abre una ventana con búsqueda |
 | Pausa | sí | no (solo detener) |
 
@@ -65,7 +65,7 @@ Si te piden instalar o configurar «el TTS de OpenCode», sigue estos pasos.
    **TUI.** Prefiere el paquete: `opencode plugin add opencode-tts-plugin`. Solo en Windows.
 
 4. **Verifica.** Rune: `opencode-desktop --plugin-index` (con Rune cerrado) debe listar el plugin `tts`; al abrirlo pide confianza una vez. TUI: `opencode plugin list`.
-5. **Dile al usuario** que reinicie el programa. En Rune, bajo cada respuesta del asistente deben aparecer Leer, el control de voz y los botones de velocidad. El control de voz es un desplegable con pocas voces; cuando hay más de 15, es un botón con el nombre de la voz que abre una ventana con búsqueda.
+5. **Dile al usuario** que reinicie el programa. En Rune, bajo cada respuesta del asistente deben aparecer Leer, el control de voz y los botones de velocidad, pero solo cuando la IA termina de responder. El control de voz es un desplegable con pocas voces; cuando hay más de 15, es un botón con el nombre de la voz que abre una ventana con búsqueda.
 
 Rune no tiene gestor de plugins ni lee paquetes de npm: no intentes `npm install` ni `opencode plugin add` para el plugin de Rune.
 

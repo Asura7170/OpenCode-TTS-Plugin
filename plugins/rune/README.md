@@ -2,7 +2,7 @@
 
 Lee en voz alta una respuesta del asistente con la voz del sistema, en la GUI de escritorio de OpenCode ([Rune](https://github.com/anomalyco/opencode-rune)).
 
-Bajo cada respuesta, junto al botón Copiar:
+Cuando la IA termina de responder, bajo esa respuesta y junto al botón Copiar, aparecen sus controles. Mientras está pensando o escribiendo no se muestran:
 
 - **Leer**: reproduce esa respuesta. Mientras suena, el mismo botón es **Detener**.
 - **Voz**: un desplegable con las voces instaladas en el sistema. Cuando el filtro de idioma deja más de 15, pasa a ser un botón con el nombre de la voz actual: al pulsarlo se abre una ventana con búsqueda y las voces agrupadas por idioma.
@@ -12,7 +12,7 @@ La voz, el idioma de las voces y la velocidad también se cambian en Settings; a
 
 - Lee la respuesta completa de una tirada, sin cortes entre párrafos.
 - No lee bloques de código ni los pasos intermedios del agente.
-- Sin auto-play y sin comandos de texto: todo se hace con los botones.
+- Sin auto-play y sin comandos de texto: todo se hace con los botones, que solo aparecen al terminar la respuesta.
 - Windows y Linux. Usa el sintetizador del propio sistema (SAPI o `speech-dispatcher`/`espeak-ng`); no necesita red ni binarios externos.
 
 ## Instalación
@@ -63,7 +63,7 @@ bun test plugins/rune/init.test.js
 | Archivo | Qué hace |
 | --- | --- |
 | `plugin.toml` | Manifiesto: id, versión, plataformas y la versión de la API de Rune que necesita. |
-| `init.js` | Entrada: los botones bajo la respuesta, los ajustes y la reproducción. |
+| `init.js` | Entrada: los botones bajo la respuesta terminada, los ajustes y la reproducción. |
 | `machine.js` | Estado de la reproducción y las reglas de las voces: idioma de cada una, ids que Rune acepta y voz guardada. |
 | `report.js` | Elige la respuesta y la deja en texto legible en voz alta. |
 | `fragments.js` | El corte por tamaño (32 KiB por llamada). |

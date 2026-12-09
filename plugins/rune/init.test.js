@@ -127,7 +127,9 @@ test("the row under a reply only passes props the host contract defines", () => 
         for (const name of Object.keys(globals)) globalThis[name] = saved[name];
     }
     const view = { Handler: (fn) => fn, Memo: (_key, _version, draw) => draw() };
-    expect(() => registered.slot.render(view, { sessionId: "s1", messageId: "m1" })).not.toThrow();
+    expect(() => registered.slot.render(view, { sessionId: "s1", messageId: "m1", completed: true })).not.toThrow();
+    // While the turn is still streaming there is no row to draw.
+    expect(registered.slot.render(view, { sessionId: "s1", messageId: "m1", completed: false })).toBe(null);
     for (const setting of registered.settings) expect(() => setting.render(view)).not.toThrow();
 });
 
